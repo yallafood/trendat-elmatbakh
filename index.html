@@ -266,7 +266,8 @@ const CATS = [
   {id:"storage", name:"تخزين وتنظيم"},
   {id:"serve",   name:"تقديم"},
   {id:"plastic", name:"بلاستيك"},
-  {id:"home",    name:"أدوات منزلية"}
+  {id:"home",    name:"أدوات منزلية"},
+  {id:"heaters", name:"♨️ دفايات"}
 ];
 const PRODUCTS = [
   /* ---- عروض بصور وأسعار (نوفمبر 2026) ---- */
@@ -401,7 +402,7 @@ function renderGrid(){
           <div data-ctl="${p.id}">${qtyCtl(p.id)}</div>
         </div>
       </div>
-    </article>`).join("") : `<div class="empty">مفيش منتجات بالاسم ده 🤷‍♂️<br>جرّب كلمة تانية</div>`;
+    </article>`).join("") : (qn ? `<div class="empty">مفيش منتجات بالاسم ده 🤷‍♂️<br>جرّب كلمة تانية</div>` : `<div class="empty">المنتجات هتنزل قريب ✨<br>اسألنا على واتساب عن المتاح</div>`);
 }
 function totals(){
   let count = 0, items = 0, unpriced = 0;
