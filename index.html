@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ترندات المطبخ | أدوات المطبخ ورفايع البيت — كفر الشيخ</title>
+<meta name="description" content="كل أدوات المطبخ ورفايع البيت بأسعار ممتازة. اطلب أونلاين وهيوصلك لحد البيت في كفر الشيخ، والدفع عند الاستلام.">
+<meta name="theme-color" content="#0f3d33">
+
+<!-- شكل اللينك لما يتبعت على واتساب / فيسبوك -->
+<!-- لو اخترت اسم موقع غير trendat-elmatbakh غيّر السطرين اللي فيهم الرابط -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ترندات المطبخ">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="ترندات المطبخ — اطلب أونلاين">
+<meta property="og:description" content="كل أدوات المطبخ ورفايع البيت بأسعار ممتازة · توصيل في كفر الشيخ والدفع عند الاستلام">
+<meta property="og:url" content="https://trendat-elmatbakh.netlify.app/">
+<meta property="og:image" content="https://trendat-elmatbakh.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- أيقونة التطبيق -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ترندات المطبخ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf6ef; --card:#ffffff; --ink:#2b2118; --muted:#7a6a5c;
+  --brand:#e8742a; --brand-dark:#0f3d33; --brand-soft:#fde9da; --green-dark:#0f3d33;
+  --green:#15803d; --wa:#1fa855; --line:#eadfd2;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:16px}
+
+/* Header */
+.top{background:linear-gradient(135deg,#145244 0%,var(--green-dark) 100%);color:#fff;
+  padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px}
+.top-row{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:14px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.15);display:block}
+.top h1{font-size:24px;font-weight:800;line-height:1.2}
+.top p{font-size:13px;opacity:.9}
+.search{margin-top:16px;position:relative}
+.search input{width:100%;border:none;border-radius:14px;padding:13px 44px 13px 14px;background:#fff;color:var(--ink);outline:none}
+.search span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;opacity:.55}
+
+/* Install */
+.install{display:none;margin:12px 16px 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;align-items:center;gap:12px;font-size:14px}
+.install.show{display:flex}
+.install img{width:40px;height:40px;border-radius:10px}
+.install .txt{flex:1;line-height:1.5}
+.install .txt b{display:block}
+.install .txt small{color:var(--muted)}
+.install .go{background:var(--brand-dark);color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;font-size:13px}
+.install .x{color:var(--muted);font-size:18px;width:28px}
+
+/* Banner */
+.banner{margin:16px;background:var(--brand-soft);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px}
+.banner b{color:var(--brand-dark)}
+
+/* Categories */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Grid */
+.section-title{padding:6px 16px 4px;font-size:15px;font-weight:700;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:8px 16px 16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)} .wrap{max-width:1000px;margin:0 auto}}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.thumb{aspect-ratio:1/1;display:grid;place-items:center;font-size:56px;position:relative;overflow:hidden;cursor:pointer;width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tag.offer{background:#c2410c}
+.tag{position:absolute;top:8px;right:8px;background:var(--brand);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-size:14px;font-weight:700;line-height:1.35;min-height:38px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.price{font-weight:800;font-size:16px;color:var(--brand-dark)}
+.price small{font-size:11px;font-weight:600;color:var(--muted)}
+.ask{font-size:13px;font-weight:800;color:var(--brand)}
+.old{font-size:12px;color:var(--muted);text-decoration:line-through}
+.add{background:var(--ink);color:#fff;width:36px;height:36px;border-radius:12px;font-size:22px;line-height:1}
+.qty{display:flex;align-items:center;gap:6px;background:var(--brand-soft);border-radius:12px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:9px;background:#fff;font-size:18px;font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:800}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+/* Cart bar */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:18px;
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(150%);transition:transform .25s;z-index:10}
+.bar.show{transform:none}
+.bar .count{background:var(--brand);border-radius:10px;padding:2px 10px;font-weight:800;margin-left:8px}
+.bar button{background:#fff;color:var(--ink);padding:9px 16px;border-radius:12px;font-weight:800}
+@media(min-width:960px){.bar{max-width:600px;margin:0 auto}}
+
+/* Sheet */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.overlay.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;
+  padding:8px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s;z-index:21}
+.sheet.show{transform:none}
+@media(min-width:700px){.sheet{max-width:600px;margin:0 auto}}
+.handle{width:44px;height:5px;background:#d6c8b8;border-radius:9px;margin:6px auto 12px}
+.sheet h2{font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.close{font-size:24px;color:var(--muted);width:36px;height:36px}
+.line{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}
+.line .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:26px;flex-shrink:0;overflow:hidden}
+.line .ic img{width:100%;height:100%;object-fit:cover}
+/* Product details */
+.pd{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.pd.show{display:flex}
+.pd-box{background:var(--bg);width:100%;max-width:520px;max-height:94vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.pd{align-items:center}.pd-box{border-radius:24px}}
+.pd-img{width:100%;border-radius:16px;display:block;background:#fff}
+.pd-emoji{aspect-ratio:1/1;border-radius:16px;display:grid;place-items:center;font-size:110px}
+.pd h3{font-size:20px;font-weight:800;margin-top:12px}
+.pd ul{list-style:none;margin:8px 0 0;padding:0}
+.pd li{font-size:14px;color:var(--muted);font-weight:600;padding:3px 0}
+.pd li::before{content:"● ";color:var(--brand);font-size:10px}
+.pd-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:12px}
+.pd-row .price{font-size:22px}
+.pd-add{background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;font-size:15px;flex:1}
+.pd-add.in{background:var(--green)}
+.line .t{flex:1;font-size:14px;font-weight:700}
+.line .t div{font-size:13px;color:var(--muted);font-weight:600}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.box label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.box label:first-child{margin-top:0}
+.box input,.box textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);outline:none}
+.box input:focus,.box textarea:focus{border-color:var(--brand)}
+.opts{display:flex;gap:8px}
+.opt{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:14px;background:var(--bg)}
+.opt.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.opt small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.sum{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.sum.total{font-size:18px;font-weight:800;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.pay{font-size:13px;color:var(--green);font-weight:700;margin-top:6px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:17px;
+  padding:15px;border-radius:14px;margin-top:16px}
+.wa.off{background:#b9b0a6;pointer-events:none}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.err{color:#b91c1c;font-size:12px;margin-top:4px;display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 20px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <img class="logo" src="icon-192.png" alt="ترندات المطبخ">
+      <div>
+        <h1>ترندات المطبخ</h1>
+        <p>كل أدوات المطبخ ورفايع البيت بأسعار ممتازة · كفر الشيخ</p>
+      </div>
+    </div>
+    <div class="search">
+      <span>🔍</span>
+      <input id="q" type="search" placeholder="بتدور على إيه؟" autocomplete="off">
+    </div>
+  </header>
+
+  <div class="install" id="install">
+    <img src="icon-192.png" alt="">
+    <div class="txt"><b>نزّل التطبيق على موبايلك</b><small id="installHow">عشان تطلب بضغطة واحدة من الشاشة الرئيسية</small></div>
+    <button class="go" id="installGo">تثبيت</button>
+    <button class="x" id="installX" aria-label="إخفاء">✕</button>
+  </div>
+
+  <div class="banner">
+    <div style="font-size:26px">🛵</div>
+    <div><b>توصيل في كفر الشيخ</b> والدفع عند الاستلام. اطلب من هنا وهيوصلنا طلبك على واتساب على طول.</div>
+  </div>
+
+  <nav class="cats" id="cats"></nav>
+  <div class="section-title" id="secTitle">كل المنتجات</div>
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    📍 كفر الشيخ<br>
+    <a href="https://www.facebook.com/groups/1735790014190360" target="_blank" rel="noopener" style="color:#1877f2;font-weight:700;text-decoration:none">تابعنا على فيسبوك ↗</a><br>
+    الأسعار بالجنيه المصري
+  </footer>
+</div>
+
+<div class="bar" id="bar">
+  <div><span class="count" id="barCount">0</span> <span id="barTotal">0 ج</span></div>
+  <button id="openCart">عرض السلة</button>
+</div>
+
+<div class="pd" id="pd" role="dialog" aria-modal="true">
+  <div class="pd-box">
+    <div style="display:flex;justify-content:flex-end"><button class="close" id="pdClose" aria-label="إغلاق">✕</button></div>
+    <div id="pdBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<section class="sheet" id="sheet" aria-label="السلة">
+  <div class="handle"></div>
+  <h2>سلة الطلبات <button class="close" id="closeCart" aria-label="إغلاق">✕</button></h2>
+  <div id="lines"></div>
+
+  <div class="box">
+    <label>طريقة الاستلام</label>
+    <div class="opts">
+      <button class="opt on" data-mode="delivery">🛵 توصيل<small id="feeLbl"></small></button>
+      <button class="opt" data-mode="pickup">🏪 من المحل<small>مجاناً</small></button>
+    </div>
+    <label for="cName">الاسم</label>
+    <input id="cName" placeholder="اسمك">
+    <label for="cPhone">رقم الموبايل</label>
+    <input id="cPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+    <div class="err" id="phoneErr">اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 01)</div>
+    <div id="addrWrap">
+      <label for="cAddr">العنوان</label>
+      <textarea id="cAddr" rows="2" placeholder="القرية / المدينة + علامة مميزة جنب البيت"></textarea>
+    </div>
+    <label for="cNote">ملاحظات (اختياري)</label>
+    <input id="cNote" placeholder="مثلاً: اللون الأحمر لو موجود">
+  </div>
+
+  <div class="box">
+    <div class="sum"><span>المنتجات</span><span id="sItems">0 ج</span></div>
+    <div class="sum" id="sFeeRow"><span>التوصيل</span><span id="sFee">0 ج</span></div>
+    <div class="sum total"><span>الإجمالي</span><span id="sTotal">0 ج</span></div>
+    <div class="pay">💵 الدفع كاش عند الاستلام</div>
+  </div>
+
+  <a class="wa off" id="waBtn" href="#" target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+    ابعت الطلب على واتساب
+  </a>
+  <div class="hint" id="waHint">اكتب الاسم ورقم الموبايل عشان تقدر تبعت الطلب</div>
+</section>
+
+<script>
+/* ============ إعدادات المحل — عدّلها هنا ============ */
+const SHOP = {
+  whatsapp: "201032152780",   // رقم واتساب المحل بالصيغة الدولية بدون + (مثال: 2010xxxxxxxx)
+  deliveryFee: 20             // رسوم التوصيل بالجنيه — null = "تتحدد حسب المكان"
+};
+
+/* ============ المنتجات (من صور جروب الفيسبوك) ============
+   price: اكتب السعر بالجنيه — null = "اسأل عن السعر"            */
+const CATS = [
+  {id:"all",     name:"الكل"},
+  {id:"offers",  name:"🏷️ العروض"},
+  {id:"trend",   name:"🔥 ترند"},
+  {id:"kitchen", name:"أدوات مطبخ"},
+  {id:"steel",   name:"ستانلس وألومنيوم"},
+  {id:"baking",  name:"حلويات وخبيز"},
+  {id:"clean",   name:"تنظيف"},
+  {id:"storage", name:"تخزين وتنظيم"},
+  {id:"serve",   name:"تقديم"},
+  {id:"plastic", name:"بلاستيك"}
+];
+const PRODUCTS = [
+  /* ---- عروض بصور وأسعار (نوفمبر 2026) ---- */
+  {id:101, name:"طقم علب حفظ 3 قطع", price:75, cat:"storage", img:"img/p101.jpg", card:"img/p101-card.jpg", offer:true,
+   desc:["3 مقاسات بتدخل جوه بعض","غطا محكم بمسكة","شفافة وبرسومات ورد"]},
+  {id:102, name:"طقم سيليكون للمطبخ", price:30, cat:"baking", img:"img/p102.jpg", card:"img/p102-card.jpg", offer:true,
+   desc:["سباتيولا وفرشاة","سيليكون بيستحمل السخونية","للحلويات والدهن والتسوية"]},
+  {id:103, name:"طقم جاروف وفرشاة", price:50, cat:"clean", img:"img/p103.jpg", card:"img/p103-card.jpg", offer:true,
+   desc:["فرشاة شعرها تقيل","جاروف بحافة كاوتش","ألوان مختلفة تختار منها"]},
+  {id:104, name:"صينية تقديم مودرن", price:50, cat:"serve", img:"img/p104.jpg", card:"img/p104-card.jpg", offer:true,
+   desc:["شكل مموج وإيدين للشيل","رسومات رخام وزرع شيك","للشاي والقهوة والضيافة"]},
+  {id:105, name:"صينية تقديم ميلامين", price:60, cat:"serve", img:"img/p105.jpg", card:"img/p105-card.jpg", offer:true,
+   desc:["بإيدين للشيل بسهولة","رسمة كريز وورد شيك","للشاي والقهوة والضيافة"]},
+  {id:106, name:"صينية برسمة خشب", price:65, cat:"serve", img:"img/p106.jpg", card:"img/p106-card.jpg", offer:true,
+   desc:["أبيض مع شكل الخشب","إيدين للشيل بسهولة","للشاي والقهوة والضيافة"]},
+  {id:107, name:"صينية برسمة صدف", price:55, cat:"serve", img:"img/p107.jpg", card:"img/p107-card.jpg", offer:true,
+   desc:["شكل مموج وإيدين للشيل","رسمة بحر وصدف مميزة","للتقديم والضيافة"]},
+  {id:108, name:"صينية برسمة قلوب", price:70, cat:"serve", img:"img/p108.jpg", card:"img/p108-card.jpg", offer:true,
+   desc:["مدورة بحرف مموج","رسمة قلوب حمرا رقيقة","للتقديم والضيافة"]},
+  {id:109, name:"شنطة نورا", price:50, cat:"storage", img:"img/p109.jpg", card:"img/p109-card.jpg", offer:true,
+   desc:["إيدين كبار للشيل","مخرّمة بنجوم وقلوب","للمشابك والحمام والترتيب"]},
+  {id:110, name:"سلة غسيل فيلو", price:225, cat:"storage", img:"img/p110.jpg", card:"img/p110-card.jpg", offer:true,
+   desc:["تصميم شبك شيك ومتين","بإيدين للشيل","من الوطنية"]},
+  {id:111, name:"فرشاة تنظيف بعصاية", price:75, cat:"clean", img:"img/p111.jpg", card:"img/p111-card.jpg", offer:true,
+   desc:["عصاية بتتفك وتتركب","شعر كثيف بيلم التراب","للكنب والسجاد والسراير"]},
+  {id:112, name:"شماعة بناطيل 5 أدوار", price:40, cat:"storage", img:"img/p112.jpg", card:"img/p112-card.jpg", offer:true,
+   desc:["بتوفر مكان في الدولاب","للبناطيل والطرح والإيشاربات","متاحة بأكتر من لون"]},
+  {id:113, name:"منظم أدراج المعالق", price:85, cat:"storage", img:"img/p113.jpg", card:"img/p113-card.jpg", offer:true,
+   desc:["خانات للمعالق والشوك","بيرتب الدرج ويوفر مكان","بلاستيك لمسة بلاست"]},
+  {id:114, name:"علبة مناديل فقاعات", price:75, cat:"serve", img:"img/p114.jpg", card:"img/p114-card.jpg", offer:true,
+   desc:["تصميم مودرن بشكل الفقاعات","متاحة أبيض وأسود","ديكور شيك للسفرة والأنتريه"]},
+  {id:115, name:"سلة فاكهة دورين", price:120, cat:"kitchen", img:"img/p115.jpg", card:"img/p115-card.jpg", offer:true,
+   desc:["معدن أسود ومسكة خشب","شبك بيهوّي الخضار والفاكهة","بتوفر مكان على الرخامة"]},
+  /* ---- منتجات من جروب الفيسبوك (السعر على واتساب) ---- */
+  {id:1,  name:"قطّاعة خضار متعددة الشفرات", price:null, cat:"kitchen", ic:"🥒", bg:"#e7f5e1", trend:true},
+  {id:2,  name:"مبشرة دوّارة بـ 3 أسطوانات", price:null, cat:"kitchen", ic:"🥕", bg:"#eaf6dc", trend:true},
+  {id:3,  name:"قمع زيت بيضاوي بمصفاة", price:null, cat:"kitchen", ic:"🫒", bg:"#f3eee4"},
+  {id:4,  name:"طاسات طهي سوداء", price:null, cat:"kitchen", ic:"🍳", bg:"#e9edf3"},
+  {id:5,  name:"حامل أدوات مطبخ ستانلس", price:null, cat:"kitchen", ic:"🥄", bg:"#eceff3"},
+  {id:6,  name:"أداة مطبخ ستانلس بيد حمراء", price:null, cat:"kitchen", ic:"🔧", bg:"#fbe9e6"},
+  {id:7,  name:"طقم صواني ستانلس مقاسات", price:null, cat:"steel", ic:"⚪", bg:"#e6f0f7"},
+  {id:8,  name:"طقم سلطانيات ستانلس بغطاء", price:null, cat:"steel", ic:"🥣", bg:"#eef1f4"},
+  {id:9,  name:"سلطانية ذهبي", price:null, cat:"steel", ic:"🏆", bg:"#fbf1d6", trend:true},
+  {id:10, name:"طقم بولات ستانلس", price:null, cat:"steel", ic:"🥘", bg:"#e9eef2"},
+  {id:11, name:"صواني ألومنيوم دائرية", price:null, cat:"steel", ic:"🍽️", bg:"#edf2f6"},
+  {id:12, name:"أكياس تزيين حلويات بالبزابيز", price:null, cat:"baking", ic:"🎂", bg:"#e2f6f6"},
+  {id:13, name:"قوالب كب كيك سيليكون ملونة", price:null, cat:"baking", ic:"🧁", bg:"#fde9f0", trend:true},
+  {id:14, name:"قوالب كيك وحلويات سيليكون", price:null, cat:"baking", ic:"🍰", bg:"#fdeef1"},
+  {id:15, name:"فوط ميكروفايبر ألوان", price:null, cat:"clean", ic:"🧽", bg:"#ece8fb"},
+  {id:16, name:"منفضة ميكروفايبر بيد طويلة", price:null, cat:"clean", ic:"🪶", bg:"#e9f0f8"},
+  {id:17, name:"أعواد تسليك الأحواض", price:null, cat:"clean", ic:"🚿", bg:"#eef9e0", trend:true},
+  {id:18, name:"جوانتي سيليكون للمواعين بفرشة", price:null, cat:"clean", ic:"🧤", bg:"#f5eafa", trend:true},
+  {id:19, name:"جوانتي شفاف للاستخدام اليومي", price:null, cat:"clean", ic:"🧤", bg:"#f1f1ef"},
+  {id:20, name:"عربة تخزين خضار بأدوار", price:null, cat:"storage", ic:"🧅", bg:"#f6ece0", trend:true},
+  {id:21, name:"علّاقة إيشاربات بحلقات", price:null, cat:"storage", ic:"🧣", bg:"#e7f3f3"},
+  {id:22, name:"أكياس تخزين برباط", price:null, cat:"storage", ic:"🛍️", bg:"#f7f0e2"},
+  {id:23, name:"منظم أدوات الحوض", price:null, cat:"storage", ic:"🧴", bg:"#ecebea"},
+  {id:24, name:"مجات زجاج مزخرفة", price:null, cat:"serve", ic:"☕", bg:"#f8ece3"},
+  {id:25, name:"أطباق مورّدة", price:null, cat:"serve", ic:"🌸", bg:"#fdf0f2"},
+  {id:26, name:"كراسي بلاستيك للأطفال ألوان", price:null, cat:"plastic", ic:"🪑", bg:"#fff1d6"}
+];
+
+/* ============ الحالة ============ */
+let cart = {};      // {id: qty}
+let cat = "all";
+let query = "";
+let mode = "delivery";
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("ar-EG") + " ج";
+
+try { const s = JSON.parse(localStorage.getItem("trendat-cart") || "{}"); if (s && typeof s === "object") cart = s; } catch(e) {}
+try { const c = JSON.parse(localStorage.getItem("trendat-cust") || "{}");
+  ["cName","cPhone","cAddr"].forEach(k => { if (c[k]) $("#"+k).value = c[k]; }); } catch(e) {}
+function save(){
+  try { localStorage.setItem("trendat-cart", JSON.stringify(cart)); } catch(e) {}
+  try { localStorage.setItem("trendat-cust", JSON.stringify({cName:$("#cName").value,cPhone:$("#cPhone").value,cAddr:$("#cAddr").value})); } catch(e) {}
+}
+// drop items that no longer exist
+Object.keys(cart).forEach(id => { if (!PRODUCTS.find(p => p.id == id) || cart[id] <= 0) delete cart[id]; });
+
+/* ============ العرض ============ */
+function renderCats(){
+  $("#cats").innerHTML = CATS.map(c => `<button class="chip ${c.id===cat?'on':''}" data-cat="${c.id}">${c.name}</button>`).join("");
+}
+function qtyCtl(id){
+  const q = cart[id] || 0;
+  if (!q) return `<button class="add" data-add="${id}" aria-label="أضف للسلة">+</button>`;
+  return `<div class="qty"><button data-dec="${id}" aria-label="قلّل">−</button><span>${q}</span><button data-inc="${id}" aria-label="زوّد">+</button></div>`;
+}
+function renderGrid(){
+  const qn = query.trim();
+  let list = PRODUCTS.filter(p =>
+    (cat==="all" || (cat==="trend" ? p.trend : cat==="offers" ? p.offer : p.cat===cat)) &&
+    (!qn || p.name.includes(qn)));
+  const c = CATS.find(x => x.id===cat);
+  $("#secTitle").textContent = qn ? `نتائج البحث عن "${qn}"` : (cat==="all" ? "كل المنتجات" : c.name);
+  $("#grid").innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <button class="thumb" data-view="${p.id}" style="background:${p.bg||'#fff'}" aria-label="تفاصيل ${p.name}">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:p.ic}${p.offer?'<span class="tag offer">عرض خاص</span>':p.trend?'<span class="tag">ترند</span>':''}</button>
+      <div class="info">
+        <div class="name">${p.name}</div>
+        <div class="row">
+          <div>${p.price!=null?`<div class="price">${p.price} <small>ج</small></div>`:`<div class="ask">اسأل عن السعر</div>`}${p.old?`<div class="old">${p.old} ج</div>`:''}</div>
+          <div data-ctl="${p.id}">${qtyCtl(p.id)}</div>
+        </div>
+      </div>
+    </article>`).join("") : `<div class="empty">مفيش منتجات بالاسم ده 🤷‍♂️<br>جرّب كلمة تانية</div>`;
+}
+function totals(){
+  let count = 0, items = 0, unpriced = 0;
+  for (const id in cart){ const p = PRODUCTS.find(x => x.id == id); if (!p) continue; count += cart[id];
+    if (p.price==null) unpriced += cart[id]; else items += cart[id]*p.price; }
+  const feeKnown = SHOP.deliveryFee!=null;
+  const fee = (mode==="delivery" && count && feeKnown) ? SHOP.deliveryFee : 0;
+  const exact = !unpriced && (mode==="pickup" || feeKnown);
+  return {count, items, fee, feeKnown, unpriced, exact, total: items + fee};
+}
+function renderBar(){
+  const t = totals();
+  $("#bar").classList.toggle("show", t.count > 0);
+  $("#barCount").textContent = t.count.toLocaleString("ar-EG");
+  $("#barTotal").textContent = t.unpriced ? (t.items ? fmt(t.items)+" +" : "السعر على واتساب") : fmt(t.items);
+}
+function renderSheet(){
+  const ids = Object.keys(cart);
+  $("#lines").innerHTML = ids.length ? ids.map(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return `<div class="line"><div class="ic" style="background:${p.bg||'#fff'}">${p.img?`<img src="${p.img}" alt="">`:p.ic}</div>
+      <div class="t">${p.name}<div>${p.price!=null ? `${p.price} ج × ${cart[id]} = ${fmt(p.price*cart[id])}` : `الكمية: ${cart[id]} · السعر هيتأكد على واتساب`}</div></div>
+      <div class="qty"><button data-dec="${id}">−</button><span>${cart[id]}</span><button data-inc="${id}">+</button></div></div>`;
+  }).join("") : `<div class="empty">السلة فاضية</div>`;
+  const t = totals();
+  $("#feeLbl").textContent = t.feeKnown ? fmt(SHOP.deliveryFee) : "حسب المكان";
+  $("#sItems").textContent = t.unpriced ? (t.items ? fmt(t.items)+" + أصناف هيتأكد سعرها" : "هيتأكد على واتساب") : fmt(t.items);
+  $("#sFee").textContent = t.feeKnown ? fmt(t.fee) : "حسب المكان";
+  $("#sFeeRow").style.display = mode==="delivery" ? "" : "none";
+  $("#sTotal").textContent = t.exact ? fmt(t.total) : "هيتأكد على واتساب";
+  $("#addrWrap").style.display = mode==="delivery" ? "" : "none";
+  document.querySelectorAll(".opt").forEach(o => o.classList.toggle("on", o.dataset.mode===mode));
+  updateWa();
+}
+function validPhone(){ return /^01[0125]\d{8}$/.test($("#cPhone").value.replace(/\D/g,"").replace(/^20/,"0")); }
+function updateWa(){
+  const t = totals();
+  const name = $("#cName").value.trim(), addr = $("#cAddr").value.trim(), note = $("#cNote").value.trim();
+  const phoneOk = validPhone();
+  $("#phoneErr").style.display = ($("#cPhone").value && !phoneOk) ? "block" : "none";
+  const ok = t.count>0 && name && phoneOk && (mode==="pickup" || addr);
+  const btn = $("#waBtn");
+  btn.classList.toggle("off", !ok);
+  $("#waHint").textContent = !t.count ? "ضيف منتجات للسلة الأول"
+    : ok ? "هيفتح واتساب والرسالة جاهزة — اضغط إرسال بس"
+    : (mode==="delivery" ? "اكتب الاسم ورقم الموبايل والعنوان عشان تقدر تبعت الطلب" : "اكتب الاسم ورقم الموبايل عشان تقدر تبعت الطلب");
+  if (!ok){ btn.href = "#"; return; }
+  let msg = `🛒 *طلب جديد — ترندات المطبخ*\n\n`;
+  for (const id in cart){ const p = PRODUCTS.find(x => x.id == id);
+    msg += p.price!=null ? `• ${p.name} × ${cart[id]} = ${p.price*cart[id]} ج\n` : `• ${p.name} × ${cart[id]} (محتاج أعرف السعر)\n`; }
+  if (t.exact){
+    msg += `\nالمنتجات: ${t.items} ج`;
+    if (mode==="delivery") msg += `\nالتوصيل: ${t.fee} ج`;
+    msg += `\n*الإجمالي: ${t.total} ج* (كاش عند الاستلام)\n\n`;
+  } else {
+    msg += `\nمن فضلك ابعتلي الإجمالي${mode==="delivery"?" شامل التوصيل":""} — الدفع كاش عند الاستلام\n\n`;
+  }
+  msg += `👤 الاسم: ${name}\n📞 الموبايل: ${$("#cPhone").value.trim()}\n`;
+  msg += mode==="delivery" ? `📍 توصيل إلى: ${addr}\n` : `🏪 استلام من المحل\n`;
+  if (note) msg += `📝 ملاحظات: ${note}\n`;
+  btn.href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+function refreshCtl(id){
+  document.querySelectorAll(`[data-ctl="${id}"]`).forEach(el => el.innerHTML = qtyCtl(id));
+}
+function change(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  save(); refreshCtl(id); renderBar();
+  if ($("#sheet").classList.contains("show")) renderSheet();
+}
+
+/* ============ الأحداث ============ */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.view) openPd(b.dataset.view);
+  else if (b.dataset.pdadd){ change(b.dataset.pdadd, 1); openPd(b.dataset.pdadd); }
+  else if (b.dataset.add) change(b.dataset.add, 1);
+  else if (b.dataset.inc) change(b.dataset.inc, 1);
+  else if (b.dataset.dec) change(b.dataset.dec, -1);
+  else if (b.dataset.cat){ cat = b.dataset.cat; renderCats(); renderGrid(); }
+  else if (b.dataset.mode){ mode = b.dataset.mode; renderSheet(); }
+});
+function openPd(id){
+  const p = PRODUCTS.find(x => x.id == id); if (!p) return;
+  const q = cart[id] || 0;
+  $("#pdBody").innerHTML = `
+    ${p.card ? `<img class="pd-img" src="${p.card}" alt="${p.name}">` : `<div class="pd-emoji" style="background:${p.bg}">${p.ic}</div>`}
+    <h3>${p.name}</h3>
+    ${p.desc ? `<ul>${p.desc.map(d => `<li>${d}</li>`).join("")}</ul>` : ""}
+    <div class="pd-row">
+      ${p.price!=null ? `<div class="price">${p.price} <small>ج</small></div>` : `<div class="ask">اسأل عن السعر</div>`}
+      <button class="pd-add ${q?'in':''}" data-pdadd="${p.id}">${q ? `✓ في السلة (${q}) — زوّد واحد` : "أضف للسلة"}</button>
+    </div>`;
+  $("#pd").classList.add("show");
+}
+function closePd(){ $("#pd").classList.remove("show"); }
+$("#pdClose").onclick = closePd;
+$("#pd").addEventListener("click", e => { if (e.target.id === "pd") closePd(); });
+function openSheet(){ renderSheet(); $("#sheet").classList.add("show"); $("#overlay").classList.add("show"); }
+function closeSheet(){ $("#sheet").classList.remove("show"); $("#overlay").classList.remove("show"); }
+$("#openCart").onclick = openSheet;
+$("#closeCart").onclick = closeSheet;
+$("#overlay").onclick = closeSheet;
+$("#q").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+["cName","cPhone","cAddr","cNote"].forEach(k => $("#"+k).addEventListener("input", () => { save(); updateWa(); }));
+
+renderCats(); renderGrid(); renderBar();
+
+/* ============ تثبيت التطبيق على الموبايل ============ */
+(function(){
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let hidden = false; try { hidden = localStorage.getItem("trendat-install-x") === "1"; } catch(e) {}
+  if (standalone || hidden) return;
+  const box = $("#install"), go = $("#installGo");
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; box.classList.add("show"); });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios){
+    $("#installHow").textContent = "اضغط زر المشاركة ⬆️ وبعدين «إضافة إلى الشاشة الرئيسية»";
+    go.style.display = "none"; box.classList.add("show");
+  }
+  go.onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; box.classList.remove("show"); };
+  $("#installX").onclick = () => { box.classList.remove("show"); try { localStorage.setItem("trendat-install-x","1"); } catch(e) {} };
+})();
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch(e) {}
+}
+</script>
+</body>
+</html>
