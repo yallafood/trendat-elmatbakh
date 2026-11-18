@@ -520,7 +520,9 @@ renderCats(); renderGrid(); renderBar();
   const box = $("#install"), go = $("#installGo");
   let deferred = null;
   window.addEventListener("beforeinstallprompt", e => {
-    e.preventDefault(); deferred = e;
+    e.preventDefault();
+    if (android && (inApp || otherBrowser)) return; // التثبيت يتم من Chrome بس
+    deferred = e;
     $("#installHow").textContent = "عشان تطلب بضغطة واحدة من الشاشة الرئيسية";
     go.style.display = ""; box.classList.add("show");
   });
@@ -530,6 +532,13 @@ renderCats(); renderGrid(); renderBar();
   const android = /android/i.test(ua);
   // متصفحات جوه التطبيقات (فيسبوك، إنستجرام، ماسنجر، تيك توك...) مبتعرفش تثبّت التطبيق
   const inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+  // متصفحات تانية غير Chrome (سامسونج، شاومي، أوبرا...): التثبيت منها بيطلع رسالة "غير آمن" من Play Protect
+  const otherBrowser = !/Chrome\/\d/.test(ua) || /SamsungBrowser|MiuiBrowser|XiaoMi|OPR\/|OPT\/|EdgA|YaBrowser|HuaweiBrowser|HeyTapBrowser|UCBrowser|Firefox|FxiOS/i.test(ua);
+  const openInChrome = () => {
+    const url = location.href;
+    location.href = "intent://" + location.host + location.pathname + location.search +
+      "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+  };
   const how = $("#installHow");
   if (ios){
     how.textContent = /CriOS|FxiOS|EdgiOS/i.test(ua) || inApp
@@ -537,11 +546,12 @@ renderCats(); renderGrid(); renderBar();
       : "اضغط زر المشاركة ⬆️ وبعدين «إضافة إلى الشاشة الرئيسية»";
     go.style.display = "none"; box.classList.add("show");
   } else if (android){
-    if (inApp){
-      // نفتح نفس الصفحة في Chrome عشان التثبيت يشتغل من غير أي ملفات
-      how.textContent = "افتح الصفحة في Chrome عشان تقدر تثبّت التطبيق";
-      go.textContent = "فتح في Chrome";
-      go.onclick = () => { location.href = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end"; };
+    if (inApp || otherBrowser){
+      // نفتح نفس الصفحة في Chrome عشان التثبيت يتم من غير أي رسالة تحذير
+      how.textContent = "اضغط «تثبيت» هنفتحلك الصفحة في Chrome، ومنها اضغط «تثبيت» تاني وخلاص";
+      go.textContent = "تثبيت";
+      go.style.display = "";
+      go.onclick = openInChrome;
       box.classList.add("show");
       return;
     }
